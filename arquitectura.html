@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arquitectura de Computadoras — SysTech Blog</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    :root {
+      --topic-color-a: rgba(255,77,141,0.08);
+      --topic-color-b: rgba(180,79,255,0.05);
+    }
+    .article-tag { color: #ff4d8d; border-color: rgba(255,77,141,0.3); background: rgba(255,77,141,0.07); }
+    .article-body h3 { color: #ff4d8d; }
+    .article-body h2::before { background: linear-gradient(180deg, #ff4d8d, var(--accent-violet)); }
+
+    .von-neumann {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 0.5rem;
+      max-width: 500px; margin: 0 auto;
+    }
+    .vn-center {
+      grid-column: 1 / -1;
+      background: rgba(255,77,141,0.15);
+      border: 1px solid rgba(255,77,141,0.3);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ff4d8d;
+    }
+    .vn-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1rem;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+    .vn-block strong { display: block; margin-bottom: 0.2rem; }
+    .vn-block span { font-size: 0.7rem; color: var(--text-muted); }
+
+    .cpu-diagram { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
+    .cpu-unit {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      text-align: center;
+    }
+    .cpu-unit-name { font-size: 0.8rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .cpu-unit-desc { font-size: 0.7rem; color: var(--text-muted); line-height: 1.4; }
+
+    .mem-pyramid { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+    .mem-level {
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 2rem;
+    }
+    .mem-speed { font-size: 0.7rem; font-weight: 400; }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="reading-progress"><div class="reading-progress-bar"></div></div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">sys<span>/</span>tech<span>::</span>blog</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../index.html#articulos">Artículos</a></li>
+      <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="../index.html">Inicio</a>
+    <a href="../index.html#articulos">Artículos</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+  </div>
+
+  <header class="article-hero">
+    <div class="article-hero-bg"></div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Inicio</a> <span>›</span>
+        <span>Artículos</span> <span>›</span>
+        <span>Arquitectura de Computadoras</span>
+      </div>
+      <div class="article-meta-row">
+        <span class="article-tag">Tema 05</span>
+        <span class="article-date mono">Mayo 2026 · ~7 min de lectura</span>
+      </div>
+      <h1 class="article-title">Arquitectura de<br><span class="gradient-text">Computadoras</span></h1>
+      <p class="article-lead">
+        Dentro de cada procesador moderno se esconde una obra maestra de ingeniería.
+        Comprender cómo está organizado el hardware y cómo ejecuta instrucciones
+        es entender el corazón mismo de la computación.
+      </p>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <article class="article-body">
+
+      <h2 id="que-es">¿Qué es la arquitectura de computadoras?</h2>
+      <p>
+        La <strong>arquitectura de computadoras</strong> es la disciplina que estudia cómo está
+        organizado y diseñado el hardware de una computadora: cómo se conectan sus componentes,
+        cómo fluyen los datos entre ellos y cómo el procesador ejecuta instrucciones.
+        Es el puente entre el hardware físico y el software que corre sobre él.
+      </p>
+      <p>
+        Gracias a los principios de arquitectura, un programador puede escribir código en Python
+        sin preocuparse de los detalles de los transistores, y al mismo tiempo, ese código
+        puede ejecutarse eficientemente en cualquier procesador que siga la misma arquitectura.
+      </p>
+
+      <h2 id="von-neumann">El modelo de Von Neumann</h2>
+      <p>
+        Prácticamente todas las computadoras modernas están basadas en el <strong>modelo de Von Neumann</strong>,
+        propuesto por el matemático John von Neumann en 1945. Su idea revolucionaria fue almacenar
+        los programas en la misma memoria que los datos, permitiendo que una computadora pueda
+        reprogramarse sin cambiar su hardware.
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Arquitectura Von Neumann</div>
+        <div class="von-neumann">
+          <div class="vn-center">🧠 CPU — Unidad Central de Procesamiento</div>
+          <div class="vn-block">
+            <strong style="color:var(--accent-cyan);">💾 Memoria</strong>
+            <span>Almacena datos e instrucciones del programa</span>
+          </div>
+          <div class="vn-block">
+            <strong style="color:var(--accent-violet);">⌨️ Entrada / Salida</strong>
+            <span>Comunicación con el mundo exterior</span>
+          </div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem;text-align:center;">
+          Todos los componentes se comunican a través del <strong style="color:var(--text-secondary);">Bus del sistema</strong>
+          (un conjunto de cables que transportan datos, direcciones y señales de control)
+        </p>
+      </div>
+
+      <h2 id="cpu">La CPU: el cerebro en detalle</h2>
+      <p>
+        La <strong>CPU (Central Processing Unit)</strong> no es un bloque único sino una colección de
+        unidades especializadas que trabajan en conjunto para ejecutar instrucciones a velocidades
+        de miles de millones de operaciones por segundo:
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Unidades internas de la CPU</div>
+        <div class="cpu-diagram">
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:#ff4d8d;">ALU</div>
+            <div class="cpu-unit-desc">Unidad Aritmético-Lógica. Realiza sumas, restas, comparaciones y operaciones lógicas (AND, OR, NOT).</div>
+          </div>
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:var(--accent-violet);">CU</div>
+            <div class="cpu-unit-desc">Unidad de Control. Coordina el flujo de datos entre componentes y decodifica instrucciones.</div>
+          </div>
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:var(--accent-cyan);">Registros</div>
+            <div class="cpu-unit-desc">Memoria ultrarrápida dentro del procesador. Almacena datos en uso inmediato.</div>
+          </div>
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:var(--accent-green);">Caché L1/L2/L3</div>
+            <div class="cpu-unit-desc">Memoria intermedia. Guarda datos frecuentes para no ir a la RAM en cada operación.</div>
+          </div>
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:var(--accent-orange);">FPU</div>
+            <div class="cpu-unit-desc">Unidad de Punto Flotante. Especializada en matemáticas con decimales (3D, física, IA).</div>
+          </div>
+          <div class="cpu-unit">
+            <div class="cpu-unit-name" style="color:#ffaa80;">PC / IR</div>
+            <div class="cpu-unit-desc">Program Counter e Instruction Register. Llevan el control de qué instrucción se ejecuta.</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="ciclo">El ciclo de instrucción: Fetch-Decode-Execute</h2>
+      <p>
+        La CPU funciona en un ciclo continuo e implacable. Cada instrucción pasa por las mismas
+        tres fases:
+      </p>
+
+      <div class="code-block">
+CICLO DE INSTRUCCIÓN (repetido miles de millones de veces por segundo):
+
+┌─────────────────────────────────────────────────────────────┐
+│  1. FETCH (Obtener)                                         │
+│     La CU lee la próxima instrucción de la memoria RAM      │
+│     usando la dirección en el Program Counter (PC)          │
+│     PC = PC + 1 (apunta a la siguiente instrucción)         │
+├─────────────────────────────────────────────────────────────┤
+│  2. DECODE (Decodificar)                                    │
+│     La CU interpreta qué operación es y qué datos necesita  │
+│     Ejemplo: "Sumar el valor en R1 con el valor en R2"      │
+├─────────────────────────────────────────────────────────────┤
+│  3. EXECUTE (Ejecutar)                                      │
+│     La ALU realiza la operación                             │
+│     El resultado se guarda en un registro o en memoria      │
+└─────────────────────────────────────────────────────────────┘
+      </div>
+
+      <h2 id="memoria">La jerarquía de memoria</h2>
+      <p>
+        Uno de los conceptos más elegantes en arquitectura es la <strong>jerarquía de memoria</strong>:
+        cuanto más rápida es la memoria, más pequeña y cara resulta. El diseño de la CPU aprovecha
+        esto usando distintos niveles:
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Pirámide de memoria: velocidad vs. capacidad</div>
+        <div class="mem-pyramid">
+          <div class="mem-level" style="width:200px;background:rgba(255,77,141,0.2);color:#ff4d8d;">
+            <span>Registros</span><span class="mem-speed">~1 ns · KB</span>
+          </div>
+          <div class="mem-level" style="width:260px;background:rgba(180,79,255,0.2);color:var(--accent-violet);">
+            <span>Caché L1/L2/L3</span><span class="mem-speed">~5 ns · MB</span>
+          </div>
+          <div class="mem-level" style="width:320px;background:rgba(0,229,255,0.15);color:var(--accent-cyan);">
+            <span>RAM</span><span class="mem-speed">~100 ns · GB</span>
+          </div>
+          <div class="mem-level" style="width:380px;background:rgba(255,107,53,0.15);color:var(--accent-orange);">
+            <span>SSD / HDD</span><span class="mem-speed">~1 ms · TB</span>
+          </div>
+          <div class="mem-level" style="width:440px;background:rgba(0,255,163,0.1);color:var(--accent-green);">
+            <span>Almacenamiento en la nube</span><span class="mem-speed">~100 ms · PB</span>
+          </div>
+        </div>
+        <p style="font-size:0.75rem;color:var(--text-muted);text-align:center;margin-top:1rem;">
+          ↑ Más rápido, más costoso, menos capacidad &nbsp;|&nbsp; ↓ Más lento, más barato, mayor capacidad
+        </p>
+      </div>
+
+      <h2 id="arquitecturas">CISC vs. RISC</h2>
+      <p>
+        Existen dos filosofías principales en el diseño de conjuntos de instrucciones:
+      </p>
+      <ul>
+        <li>
+          <strong>CISC (Complex Instruction Set Computer):</strong> muchas instrucciones complejas
+          que hacen mucho con poco código. Ejemplo: Intel x86, AMD. La arquitectura dominante en PCs.
+        </li>
+        <li>
+          <strong>RISC (Reduced Instruction Set Computer):</strong> pocas instrucciones simples pero
+          muy rápidas de ejecutar. Ejemplo: ARM (en tu celular, tu tablet, el chip Apple M). Más
+          eficiente energéticamente.
+        </li>
+      </ul>
+
+      <div class="info-box">
+        <div class="info-box-label">🍎 Dato actual</div>
+        <p>
+          Los chips <strong>Apple Silicon (M1, M2, M3, M4)</strong> son basados en arquitectura ARM (RISC)
+          y superan en rendimiento por vatio a muchos procesadores CISC. Esto demuestra que la arquitectura
+          importa tanto como la velocidad del reloj: la filosofía de diseño puede cambiar completamente
+          el rendimiento real.
+        </p>
+      </div>
+
+      <div class="reflection-box">
+        <div class="reflection-header">
+          <span class="reflection-icon">💭</span>
+          <span class="reflection-title">Reflexión personal</span>
+        </div>
+        <p>
+          La arquitectura de computadoras fue, sin duda, el tema que más me hizo pensar.
+          Entender que cada vez que presiono una tecla, el procesador ejecuta ese ciclo de
+          Fetch-Decode-Execute miles de millones de veces por segundo... me dejó impresionado.
+        </p>
+        <p>
+          Elegí este tema porque es fundamental para quien quiera entender el rendimiento
+          de los sistemas. No es lo mismo programar conociendo la jerarquía de memoria que
+          ignorándola: un algoritmo que trabaja bien con la caché puede ser 10 veces más
+          rápido que uno que no lo considera.
+        </p>
+        <p>
+          <strong>La arquitectura de computadoras me enseñó que la elegancia en ingeniería
+          no es un lujo: es la diferencia entre un sistema que escala y uno que colapsa.</strong>
+        </p>
+      </div>
+
+      <nav class="page-nav">
+        <a href="bases-de-datos.html" class="page-nav-btn">
+          <span class="page-nav-label">← Anterior</span>
+          <span class="page-nav-title">Bases de Datos</span>
+        </a>
+        <a href="../index.html" class="page-nav-btn next">
+          <span class="page-nav-label">Volver al inicio →</span>
+          <span class="page-nav-title">Página Principal</span>
+        </a>
+      </nav>
+
+    </article>
+
+    <aside class="article-sidebar">
+      <div class="sidebar-widget">
+        <div class="sidebar-title">En este artículo</div>
+        <ul class="toc-list">
+          <li><a href="#que-es">¿Qué es la arquitectura?</a></li>
+          <li><a href="#von-neumann">Modelo Von Neumann</a></li>
+          <li><a href="#cpu">La CPU en detalle</a></li>
+          <li><a href="#ciclo">Ciclo de instrucción</a></li>
+          <li><a href="#memoria">Jerarquía de memoria</a></li>
+          <li><a href="#arquitecturas">CISC vs. RISC</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <div class="sidebar-title">Todos los artículos</div>
+        <nav class="nav-articles">
+          <a href="hardware.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-cyan)"></span>Hardware & Software</a>
+          <a href="sistemas-operativos.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-violet)"></span>Sistemas Operativos</a>
+          <a href="redes.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-orange)"></span>Redes & Topologías</a>
+          <a href="bases-de-datos.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-green)"></span>Bases de Datos</a>
+          <a href="arquitectura.html" class="nav-article-link current"><span class="nav-article-dot" style="background:#ff4d8d"></span>Arquitectura</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-logo">sys<span style="color:var(--text-muted)">/</span>tech<span style="color:var(--text-muted)">::</span>blog</div>
+    <div class="footer-divider"></div>
+    <p class="footer-text">Bigner Emilio Miranda Bulux · Ingeniería en Sistemas · UMG 2026</p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

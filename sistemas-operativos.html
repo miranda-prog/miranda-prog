@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistemas Operativos — SysTech Blog</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    :root {
+      --topic-color-a: rgba(180,79,255,0.08);
+      --topic-color-b: rgba(0,229,255,0.05);
+    }
+    .article-tag { color: var(--accent-violet); border-color: rgba(180,79,255,0.3); background: rgba(180,79,255,0.07); }
+    .article-body h3 { color: var(--accent-violet); }
+
+    .process-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .process-table th { background: rgba(180,79,255,0.12); color: var(--accent-violet); padding: 0.6rem 1rem; text-align: left; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; }
+    .process-table td { padding: 0.6rem 1rem; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+    .process-table tr:last-child td { border-bottom: none; }
+    .process-table tr:hover td { background: rgba(180,79,255,0.04); }
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.5rem; }
+    .status-running { background: var(--accent-green); box-shadow: 0 0 6px var(--accent-green); }
+    .status-sleeping { background: var(--accent-cyan); }
+    .status-waiting  { background: var(--accent-orange); }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="reading-progress"><div class="reading-progress-bar"></div></div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">sys<span>/</span>tech<span>::</span>blog</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../index.html#articulos">Artículos</a></li>
+      <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="../index.html">Inicio</a>
+    <a href="../index.html#articulos">Artículos</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+  </div>
+
+  <header class="article-hero">
+    <div class="article-hero-bg"></div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Inicio</a> <span>›</span>
+        <span>Artículos</span> <span>›</span>
+        <span>Sistemas Operativos</span>
+      </div>
+      <div class="article-meta-row">
+        <span class="article-tag">Tema 02</span>
+        <span class="article-date mono">Mayo 2026 · ~6 min de lectura</span>
+      </div>
+      <h1 class="article-title">Sistemas<br><span class="gradient-text">Operativos</span></h1>
+      <p class="article-lead">
+        El director de orquesta que nadie ve pero sin el cual ningún instrumento sonaría.
+        Conoce cómo gestiona procesos, memoria y hardware para que todo funcione en armonía.
+      </p>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <article class="article-body">
+
+      <h2 id="que-es">¿Qué es un Sistema Operativo?</h2>
+      <p>
+        Un <strong>Sistema Operativo (SO)</strong> es el software más fundamental de una computadora.
+        Es el intermediario entre el usuario, las aplicaciones y el hardware. Sin él, cada programa
+        tendría que aprender a hablar directamente con cada componente físico, lo que sería un caos absoluto.
+      </p>
+      <p>
+        Pensá en el SO como el gobierno de una ciudad: no construye edificios ni maneja autos, pero
+        establece las reglas, gestiona los recursos compartidos (agua, electricidad, vías) y garantiza
+        que todo funcione de forma ordenada para todos.
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Capas de un sistema computacional</div>
+        <div class="so-diagram">
+          <div class="so-layer" style="background:rgba(0,229,255,0.15);color:var(--accent-cyan);">👤 Usuario</div>
+          <div class="so-layer" style="background:rgba(0,229,255,0.1);color:#7df9ff;">📱 Aplicaciones (Chrome, Word, Spotify...)</div>
+          <div class="so-layer" style="background:rgba(180,79,255,0.2);color:var(--accent-violet);">⚙️ Sistema Operativo (Kernel + Shell)</div>
+          <div class="so-layer" style="background:rgba(180,79,255,0.12);color:#d09aff;">🔧 Drivers y controladores</div>
+          <div class="so-layer" style="background:rgba(255,107,53,0.15);color:var(--accent-orange);">🔩 Hardware (CPU, RAM, Disco, GPU...)</div>
+        </div>
+      </div>
+
+      <h2 id="funciones">Funciones principales del SO</h2>
+
+      <h3>1. Gestión de procesos</h3>
+      <p>
+        Un proceso es un programa en ejecución. Cuando abrís Chrome, el SO crea un proceso para él.
+        Cuando abrís Spotify al mismo tiempo, crea otro. El SO tiene que coordinar cuánto tiempo de CPU
+        recibe cada proceso, en qué orden, y qué hacer si alguno falla.
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Ejemplo: tabla de procesos en un SO</div>
+        <table class="process-table">
+          <thead>
+            <tr><th>PID</th><th>Proceso</th><th>CPU%</th><th>RAM</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">1024</td><td>chrome.exe</td><td>8.2%</td><td>512 MB</td>
+              <td><span class="status-dot status-running"></span>Ejecutando</td>
+            </tr>
+            <tr>
+              <td class="mono">1088</td><td>spotify.exe</td><td>1.4%</td><td>180 MB</td>
+              <td><span class="status-dot status-sleeping"></span>Durmiendo</td>
+            </tr>
+            <tr>
+              <td class="mono">2200</td><td>vsCode.exe</td><td>3.1%</td><td>320 MB</td>
+              <td><span class="status-dot status-running"></span>Ejecutando</td>
+            </tr>
+            <tr>
+              <td class="mono">3001</td><td>antivirus.exe</td><td>0.3%</td><td>95 MB</td>
+              <td><span class="status-dot status-waiting"></span>En espera</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. Gestión de memoria</h3>
+      <p>
+        La RAM es limitada. El SO decide qué parte de la memoria usa cada proceso y garantiza que un
+        programa no pueda leer o modificar la memoria de otro (por seguridad). Cuando la RAM se llena,
+        usa una técnica llamada <strong>memoria virtual</strong>: usa espacio en el disco como si fuera
+        RAM adicional (más lenta, pero funcional).
+      </p>
+
+      <h3>3. Gestión del sistema de archivos</h3>
+      <p>
+        El SO organiza todos los datos del disco en una estructura jerárquica: carpetas y archivos.
+        También controla los permisos: quién puede leer, escribir o ejecutar cada archivo.
+      </p>
+
+      <div class="code-block">
+/ (raíz en Linux)
+├── home/
+│   └── bigner/
+│       ├── documentos/
+│       └── proyectos/
+├── etc/      ← Configuraciones del sistema
+├── bin/      ← Programas ejecutables básicos
+├── var/      ← Datos variables (logs, bases de datos)
+└── tmp/      ← Archivos temporales
+      </div>
+
+      <h3>4. Gestión de dispositivos</h3>
+      <p>
+        Cada vez que conectás un USB, el SO lo detecta, carga el driver correspondiente y lo pone
+        disponible para las aplicaciones. Esta abstracción permite que el mismo programa funcione
+        con miles de modelos distintos de hardware.
+      </p>
+
+      <h2 id="tipos">Tipos de Sistemas Operativos</h2>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Clasificación según uso</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div class="arch-block">
+            <div class="arch-icon">🖥️</div>
+            <div>
+              <div class="arch-label">SO de escritorio</div>
+              <div class="arch-sub">Windows, macOS, Ubuntu. Para uso personal y productividad.</div>
+            </div>
+          </div>
+          <div class="arch-block">
+            <div class="arch-icon">🖱️</div>
+            <div>
+              <div class="arch-label">SO de servidor</div>
+              <div class="arch-sub">Windows Server, Linux (CentOS, Debian). Para hospedar servicios 24/7.</div>
+            </div>
+          </div>
+          <div class="arch-block">
+            <div class="arch-icon">📱</div>
+            <div>
+              <div class="arch-label">SO móvil</div>
+              <div class="arch-sub">Android, iOS. Optimizados para táctil y batería limitada.</div>
+            </div>
+          </div>
+          <div class="arch-block">
+            <div class="arch-icon">🔧</div>
+            <div>
+              <div class="arch-label">SO embebido / tiempo real (RTOS)</div>
+              <div class="arch-sub">FreeRTOS, VxWorks. Para dispositivos con recursos limitados y respuesta inmediata.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="kernel">El Kernel: el núcleo del SO</h2>
+      <p>
+        El <strong>kernel</strong> es la parte más interna del SO. Es el código que corre directamente
+        sobre el hardware y tiene acceso total al sistema. Existen dos arquitecturas principales:
+      </p>
+      <ul>
+        <li><strong>Kernel monolítico:</strong> todo el SO corre en modo privilegiado. Más rápido pero si falla una parte, puede caer todo. Ejemplo: Linux.</li>
+        <li><strong>Microkernel:</strong> solo lo esencial corre en modo privilegiado. Más robusto y seguro. Ejemplo: Minix, QNX.</li>
+      </ul>
+
+      <div class="info-box">
+        <div class="info-box-label">🔵 Dato curioso</div>
+        <p>
+          El kernel de Linux tiene más de <strong>27 millones de líneas de código</strong> y es desarrollado
+          de forma colaborativa por miles de programadores alrededor del mundo. A pesar de ser "gratis",
+          impulsa más del 90% de los servidores de internet, incluyendo los de Google, Amazon y Facebook.
+        </p>
+      </div>
+
+      <h2 id="ejemplo">Ejemplo práctico: abrir un archivo</h2>
+      <p>
+        Cuando hacés doble clic en un archivo PDF, el SO hace todo esto en milisegundos:
+      </p>
+
+      <div class="code-block">
+1. Detecta el evento de doble clic (gestor de ventanas / GUI)
+2. Identifica la extensión ".pdf" y busca el programa asociado
+3. Crea un nuevo proceso para el lector de PDF
+4. Asigna espacio en RAM para ese proceso
+5. Lee el archivo del disco usando el sistema de archivos
+6. Transfiere el contenido a la RAM del proceso
+7. Le dice a la GPU que renderice la ventana en pantalla
+8. El PDF aparece ante tus ojos
+      </div>
+
+      <div class="reflection-box">
+        <div class="reflection-header">
+          <span class="reflection-icon">💭</span>
+          <span class="reflection-title">Reflexión personal</span>
+        </div>
+        <p>
+          Elegí los Sistemas Operativos porque antes pensaba que Windows o Linux eran solo
+          "la pantalla de inicio". Ahora entiendo que son ingeniería de software de altísimo nivel:
+          resolver el problema de compartir recursos escasos entre muchos procesos, con seguridad,
+          estabilidad y velocidad, es uno de los grandes logros de la computación.
+        </p>
+        <p>
+          Este conocimiento aplica directamente en mi carrera: cuando configure servidores, desarrolle
+          aplicaciones o solucione problemas de rendimiento, entender cómo el SO gestiona los recursos
+          me dará una ventaja enorme frente a quien solo sabe usar la interfaz gráfica.
+        </p>
+        <p>
+          <strong>El SO es invisible porque hace bien su trabajo. Y ese es exactamente el tipo de ingeniería
+          que quiero hacer algún día.</strong>
+        </p>
+      </div>
+
+      <nav class="page-nav">
+        <a href="hardware.html" class="page-nav-btn">
+          <span class="page-nav-label">← Anterior</span>
+          <span class="page-nav-title">Hardware & Software</span>
+        </a>
+        <a href="redes.html" class="page-nav-btn next">
+          <span class="page-nav-label">Siguiente →</span>
+          <span class="page-nav-title">Redes & Topologías</span>
+        </a>
+      </nav>
+
+    </article>
+
+    <aside class="article-sidebar">
+      <div class="sidebar-widget">
+        <div class="sidebar-title">En este artículo</div>
+        <ul class="toc-list">
+          <li><a href="#que-es">¿Qué es un SO?</a></li>
+          <li><a href="#funciones">Funciones principales</a></li>
+          <li><a href="#tipos">Tipos de SO</a></li>
+          <li><a href="#kernel">El Kernel</a></li>
+          <li><a href="#ejemplo">Ejemplo práctico</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <div class="sidebar-title">Todos los artículos</div>
+        <nav class="nav-articles">
+          <a href="hardware.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-cyan)"></span>
+            Hardware & Software
+          </a>
+          <a href="sistemas-operativos.html" class="nav-article-link current">
+            <span class="nav-article-dot" style="background:var(--accent-violet)"></span>
+            Sistemas Operativos
+          </a>
+          <a href="redes.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-orange)"></span>
+            Redes & Topologías
+          </a>
+          <a href="bases-de-datos.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-green)"></span>
+            Bases de Datos
+          </a>
+          <a href="arquitectura.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:#ff4d8d"></span>
+            Arquitectura
+          </a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-logo">sys<span style="color:var(--text-muted)">/</span>tech<span style="color:var(--text-muted)">::</span>blog</div>
+    <div class="footer-divider"></div>
+    <p class="footer-text">Bigner Emilio Miranda Bulux · Ingeniería en Sistemas · UMG 2026</p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

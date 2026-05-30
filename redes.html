@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redes y Topología — SysTech Blog</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    :root {
+      --topic-color-a: rgba(255,107,53,0.08);
+      --topic-color-b: rgba(180,79,255,0.05);
+    }
+    .article-tag { color: var(--accent-orange); border-color: rgba(255,107,53,0.3); background: rgba(255,107,53,0.07); }
+    .article-body h3 { color: var(--accent-orange); }
+
+    .osi-layer { display: flex; align-items: center; gap: 1rem; padding: 0.7rem 1rem; border-radius: 6px; margin-bottom: 4px; font-family: var(--font-mono); font-size: 0.82rem; }
+    .osi-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+    .osi-label { flex: 1; font-weight: 700; }
+    .osi-desc { font-size: 0.72rem; color: var(--text-muted); }
+
+    .topo-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+    .topo-c { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; }
+    .topo-c-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+    .topo-c-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.25rem; }
+    .topo-c-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+    .topo-c-pros { font-size: 0.75rem; color: var(--accent-green); margin-top: 0.5rem; }
+    .topo-c-cons { font-size: 0.75rem; color: var(--accent-orange); }
+
+    .net-types { display: flex; flex-direction: column; gap: 0.6rem; }
+    .net-type { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 1rem; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    .net-badge { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; flex-shrink: 0; }
+    .net-info { font-size: 0.85rem; }
+    .net-info strong { display: block; margin-bottom: 0.15rem; }
+    .net-sub { font-size: 0.75rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="reading-progress"><div class="reading-progress-bar"></div></div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">sys<span>/</span>tech<span>::</span>blog</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../index.html#articulos">Artículos</a></li>
+      <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="../index.html">Inicio</a>
+    <a href="../index.html#articulos">Artículos</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+  </div>
+
+  <header class="article-hero">
+    <div class="article-hero-bg"></div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Inicio</a> <span>›</span>
+        <span>Artículos</span> <span>›</span>
+        <span>Redes y Topología</span>
+      </div>
+      <div class="article-meta-row">
+        <span class="article-tag">Tema 03</span>
+        <span class="article-date mono">Mayo 2026 · ~7 min de lectura</span>
+      </div>
+      <h1 class="article-title">Redes y<br><span class="gradient-text">Topología de Redes</span></h1>
+      <p class="article-lead">
+        Cómo viaja la información de un dispositivo a otro, qué forma tienen las redes
+        y por qué el diseño de una red puede determinar su velocidad, seguridad y resistencia a fallos.
+      </p>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <article class="article-body">
+
+      <h2 id="que-es">¿Qué es una red informática?</h2>
+      <p>
+        Una <strong>red informática</strong> es un conjunto de dispositivos (computadoras, servidores,
+        routers, smartphones) interconectados que pueden compartir recursos e información. La red más
+        grande del mundo es Internet, pero también existen redes pequeñas como la de tu casa o la de
+        una empresa.
+      </p>
+      <p>
+        Para que funcione, una red necesita tres cosas: <strong>dispositivos</strong> (los nodos),
+        <strong>medios de transmisión</strong> (cables o señales inalámbricas) y <strong>protocolos</strong>
+        (reglas de comunicación que todos acuerdan respetar).
+      </p>
+
+      <h2 id="tipos">Tipos de redes por alcance</h2>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Clasificación por área de cobertura</div>
+        <div class="net-types">
+          <div class="net-type">
+            <div class="net-badge" style="background:rgba(0,229,255,0.15);color:var(--accent-cyan);">PAN</div>
+            <div class="net-info">
+              <strong>Personal Area Network</strong>
+              <span class="net-sub">Alcance: ~10 metros. Ejemplo: Bluetooth entre tu celular y audífonos.</span>
+            </div>
+          </div>
+          <div class="net-type">
+            <div class="net-badge" style="background:rgba(180,79,255,0.15);color:var(--accent-violet);">LAN</div>
+            <div class="net-info">
+              <strong>Local Area Network</strong>
+              <span class="net-sub">Alcance: edificio o campus. Ejemplo: red de tu casa, laboratorio de la universidad.</span>
+            </div>
+          </div>
+          <div class="net-type">
+            <div class="net-badge" style="background:rgba(255,107,53,0.15);color:var(--accent-orange);">MAN</div>
+            <div class="net-info">
+              <strong>Metropolitan Area Network</strong>
+              <span class="net-sub">Alcance: ciudad o municipio. Ejemplo: red de cámaras de tráfico de una ciudad.</span>
+            </div>
+          </div>
+          <div class="net-type">
+            <div class="net-badge" style="background:rgba(0,255,163,0.15);color:var(--accent-green);">WAN</div>
+            <div class="net-info">
+              <strong>Wide Area Network</strong>
+              <span class="net-sub">Alcance: países o continentes. Ejemplo: Internet, red corporativa global.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="topologias">Topologías de red</h2>
+      <p>
+        La <strong>topología</strong> describe la forma en que los dispositivos están organizados y
+        conectados entre sí. Existen dos tipos: la <strong>topología física</strong> (cómo están
+        dispuestos los cables) y la <strong>topología lógica</strong> (cómo fluye la información).
+        Las más importantes son:
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Principales topologías de red</div>
+        <div class="topo-cards">
+          <div class="topo-c">
+            <div class="topo-c-icon">⭐</div>
+            <div class="topo-c-name">Topología en Estrella</div>
+            <div class="topo-c-desc">Todos los dispositivos se conectan a un nodo central (switch o router).</div>
+            <div class="topo-c-pros">✓ Fácil de gestionar y escalar</div>
+            <div class="topo-c-cons">✗ Si falla el centro, cae toda la red</div>
+          </div>
+          <div class="topo-c">
+            <div class="topo-c-icon">🔁</div>
+            <div class="topo-c-name">Topología en Bus</div>
+            <div class="topo-c-desc">Todos conectados a un cable central compartido.</div>
+            <div class="topo-c-pros">✓ Económica y simple</div>
+            <div class="topo-c-cons">✗ Un fallo en el cable afecta a todos</div>
+          </div>
+          <div class="topo-c">
+            <div class="topo-c-icon">💍</div>
+            <div class="topo-c-name">Topología en Anillo</div>
+            <div class="topo-c-desc">Los dispositivos se conectan en círculo. El dato viaja en una dirección.</div>
+            <div class="topo-c-pros">✓ Predecible y ordenado</div>
+            <div class="topo-c-cons">✗ Un nodo caído rompe el anillo</div>
+          </div>
+          <div class="topo-c">
+            <div class="topo-c-icon">🕸️</div>
+            <div class="topo-c-name">Topología en Malla</div>
+            <div class="topo-c-desc">Cada dispositivo se conecta con varios otros. Máxima redundancia.</div>
+            <div class="topo-c-pros">✓ Muy resistente a fallos</div>
+            <div class="topo-c-cons">✗ Costosa y compleja de mantener</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="protocolos">Protocolos: las reglas del juego</h2>
+      <p>
+        Un protocolo es un conjunto de reglas que define cómo se comunican los dispositivos en una red.
+        Sin protocolos estándar, una computadora Apple no podría hablar con una Windows.
+        El modelo más importante para entender los protocolos es el <strong>Modelo OSI</strong>.
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Modelo OSI — 7 capas de comunicación</div>
+        <div style="display:flex;flex-direction:column;gap:4px;">
+          <div class="osi-layer" style="background:rgba(0,229,255,0.15);">
+            <div class="osi-n" style="background:rgba(0,229,255,0.3);color:var(--accent-cyan);">7</div>
+            <div class="osi-label" style="color:var(--accent-cyan);">Aplicación</div>
+            <div class="osi-desc">HTTP, FTP, DNS, SMTP</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(0,229,255,0.1);">
+            <div class="osi-n" style="background:rgba(0,229,255,0.2);color:#7df9ff;">6</div>
+            <div class="osi-label" style="color:#7df9ff;">Presentación</div>
+            <div class="osi-desc">Cifrado, compresión, SSL/TLS</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(180,79,255,0.15);">
+            <div class="osi-n" style="background:rgba(180,79,255,0.3);color:var(--accent-violet);">5</div>
+            <div class="osi-label" style="color:var(--accent-violet);">Sesión</div>
+            <div class="osi-desc">Control de sesiones y diálogos</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(180,79,255,0.1);">
+            <div class="osi-n" style="background:rgba(180,79,255,0.2);color:#d09aff;">4</div>
+            <div class="osi-label" style="color:#d09aff;">Transporte</div>
+            <div class="osi-desc">TCP, UDP — confiabilidad</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(255,107,53,0.15);">
+            <div class="osi-n" style="background:rgba(255,107,53,0.3);color:var(--accent-orange);">3</div>
+            <div class="osi-label" style="color:var(--accent-orange);">Red</div>
+            <div class="osi-desc">IP, enrutamiento</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(255,107,53,0.1);">
+            <div class="osi-n" style="background:rgba(255,107,53,0.2);color:#ffaa80;">2</div>
+            <div class="osi-label" style="color:#ffaa80;">Enlace de datos</div>
+            <div class="osi-desc">Ethernet, MAC, switches</div>
+          </div>
+          <div class="osi-layer" style="background:rgba(0,255,163,0.1);">
+            <div class="osi-n" style="background:rgba(0,255,163,0.2);color:var(--accent-green);">1</div>
+            <div class="osi-label" style="color:var(--accent-green);">Física</div>
+            <div class="osi-desc">Cables, señales eléctricas, ondas</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="ejemplo">Ejemplo práctico: cargar una página web</h2>
+      <p>
+        Cuando escribís <span class="mono" style="color:var(--accent-cyan);">www.umg.edu.gt</span> en tu navegador:
+      </p>
+      <div class="code-block">
+1. [DNS]        → Tu computadora pregunta: "¿cuál es la IP de umg.edu.gt?"
+                  Respuesta: 190.112.123.45 (ejemplo)
+
+2. [TCP/IP]     → Se establece una conexión entre tu IP y la IP del servidor
+                  (handshake de 3 pasos: SYN → SYN-ACK → ACK)
+
+3. [HTTP/HTTPS] → Tu navegador envía: "GET / HTTP/1.1"
+                  El servidor responde con el HTML de la página
+
+4. [Router]     → Tu router recibe los datos, los desempaca y los entrega
+                  a tu dispositivo por la red local (WiFi o cable)
+
+5. [Navegador]  → Interpreta el HTML, CSS y JS → renderiza la página
+      </div>
+
+      <div class="info-box">
+        <div class="info-box-label">📡 Dato interesante</div>
+        <p>
+          Cuando navegás por HTTPS, tus datos viajan <strong>cifrados</strong> con TLS (Transport Layer Security).
+          Incluso si alguien intercepta los paquetes en tu red WiFi, solo verá texto ininteligible.
+          Esto es lo que diferencia HTTP de HTTPS: ese candado en la barra del navegador.
+        </p>
+      </div>
+
+      <div class="reflection-box">
+        <div class="reflection-header">
+          <span class="reflection-icon">💭</span>
+          <span class="reflection-title">Reflexión personal</span>
+        </div>
+        <p>
+          Las redes me fascinaron desde el primer día que las vimos en clase. Entender que
+          todo Internet es básicamente millones de paquetes de datos viajando por cables
+          de fibra óptica a la velocidad de la luz me resultó increíble.
+        </p>
+        <p>
+          Este conocimiento es aplicable en mi vida diaria y en mi carrera: saber por qué
+          el WiFi es menos seguro que un cable Ethernet, entender qué significa que "el servidor
+          está caído", o poder diseñar la red de una empresa eligiendo la topología correcta
+          para sus necesidades, son habilidades que un ingeniero en sistemas debe dominar.
+        </p>
+        <p>
+          <strong>Las redes son el sistema nervioso de la era digital. Sin ellas, nada de lo que
+          usamos hoy existiría.</strong>
+        </p>
+      </div>
+
+      <nav class="page-nav">
+        <a href="sistemas-operativos.html" class="page-nav-btn">
+          <span class="page-nav-label">← Anterior</span>
+          <span class="page-nav-title">Sistemas Operativos</span>
+        </a>
+        <a href="bases-de-datos.html" class="page-nav-btn next">
+          <span class="page-nav-label">Siguiente →</span>
+          <span class="page-nav-title">Bases de Datos</span>
+        </a>
+      </nav>
+
+    </article>
+
+    <aside class="article-sidebar">
+      <div class="sidebar-widget">
+        <div class="sidebar-title">En este artículo</div>
+        <ul class="toc-list">
+          <li><a href="#que-es">¿Qué es una red?</a></li>
+          <li><a href="#tipos">Tipos de redes</a></li>
+          <li><a href="#topologias">Topologías</a></li>
+          <li><a href="#protocolos">Protocolos y OSI</a></li>
+          <li><a href="#ejemplo">Ejemplo práctico</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <div class="sidebar-title">Todos los artículos</div>
+        <nav class="nav-articles">
+          <a href="hardware.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-cyan)"></span>Hardware & Software</a>
+          <a href="sistemas-operativos.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-violet)"></span>Sistemas Operativos</a>
+          <a href="redes.html" class="nav-article-link current">
+            <span class="nav-article-dot" style="background:var(--accent-orange)"></span>Redes & Topologías</a>
+          <a href="bases-de-datos.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:var(--accent-green)"></span>Bases de Datos</a>
+          <a href="arquitectura.html" class="nav-article-link">
+            <span class="nav-article-dot" style="background:#ff4d8d"></span>Arquitectura</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-logo">sys<span style="color:var(--text-muted)">/</span>tech<span style="color:var(--text-muted)">::</span>blog</div>
+    <div class="footer-divider"></div>
+    <p class="footer-text">Bigner Emilio Miranda Bulux · Ingeniería en Sistemas · UMG 2026</p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

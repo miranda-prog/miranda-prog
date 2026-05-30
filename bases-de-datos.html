@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bases de Datos — SysTech Blog</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <style>
+    :root {
+      --topic-color-a: rgba(0,255,163,0.07);
+      --topic-color-b: rgba(0,229,255,0.05);
+    }
+    .article-tag { color: var(--accent-green); border-color: rgba(0,255,163,0.3); background: rgba(0,255,163,0.07); }
+    .article-body h3 { color: var(--accent-green); }
+    .article-body h2::before { background: linear-gradient(180deg, var(--accent-green), var(--accent-cyan)); }
+
+    .model-cards { display: grid; grid-template-columns: repeat(2,1fr); gap: 0.75rem; }
+    .model-card { background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 1.25rem; }
+    .model-card-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .model-card-name { font-weight: 700; font-size: 0.95rem; color: var(--text-primary); margin-bottom: 0.4rem; }
+    .model-card-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; }
+    .model-card-ex { font-size: 0.75rem; color: var(--accent-green); margin-top: 0.5rem; font-family: var(--font-mono); }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+  <div class="reading-progress"><div class="reading-progress-bar"></div></div>
+
+  <nav class="navbar">
+    <a href="../index.html" class="nav-logo">sys<span>/</span>tech<span>::</span>blog</a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="../index.html#articulos">Artículos</a></li>
+      <li><a href="../index.html#sobre-mi">Sobre mí</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+  <div class="mobile-nav">
+    <a href="../index.html">Inicio</a>
+    <a href="../index.html#articulos">Artículos</a>
+    <a href="../index.html#sobre-mi">Sobre mí</a>
+  </div>
+
+  <header class="article-hero">
+    <div class="article-hero-bg"></div>
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">Inicio</a> <span>›</span>
+        <span>Artículos</span> <span>›</span>
+        <span>Bases de Datos y Modelos</span>
+      </div>
+      <div class="article-meta-row">
+        <span class="article-tag">Tema 04</span>
+        <span class="article-date mono">Mayo 2026 · ~8 min de lectura</span>
+      </div>
+      <h1 class="article-title">Bases de Datos<br><span class="gradient-text">y sus Modelos</span></h1>
+      <p class="article-lead">
+        Los datos son el recurso más valioso de la era digital. Aprender a organizarlos, relacionarlos
+        y consultarlos eficientemente es una de las habilidades más poderosas de un ingeniero en sistemas.
+      </p>
+    </div>
+  </header>
+
+  <div class="article-layout">
+    <article class="article-body">
+
+      <h2 id="que-es">¿Qué es una base de datos?</h2>
+      <p>
+        Una <strong>base de datos</strong> es una colección organizada de datos relacionados entre sí,
+        almacenados de forma estructurada para que puedan ser accedidos, gestionados y actualizados
+        de manera eficiente. No es simplemente un archivo de Excel gigante; es un sistema diseñado
+        para manejar millones de registros con velocidad, consistencia y seguridad.
+      </p>
+      <p>
+        Cada vez que hacés login en Instagram, comprás en Amazon o consultás tu saldo bancario,
+        estás interactuando con una base de datos. Son invisibles pero están en todas partes.
+      </p>
+
+      <div class="info-box">
+        <div class="info-box-label">📊 Contexto</div>
+        <p>
+          Se estima que el mundo genera más de <strong>2.5 quintillones de bytes de datos por día</strong>.
+          Sin sistemas de bases de datos para organizarlos, ese volumen de información sería completamente
+          inmanejable. Las bases de datos son la infraestructura oculta de la economía digital.
+        </p>
+      </div>
+
+      <h2 id="conceptos">Conceptos fundamentales</h2>
+
+      <h3>Tabla, fila y columna</h3>
+      <p>
+        En una base de datos <strong>relacional</strong> (la más común), los datos se organizan en
+        tablas similares a las de una hoja de cálculo, pero con reglas mucho más estrictas:
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Tabla: ESTUDIANTES</div>
+        <table class="db-table">
+          <thead>
+            <tr>
+              <th>ID_Estudiante (PK)</th>
+              <th>Nombre</th>
+              <th>Carnet</th>
+              <th>ID_Carrera (FK)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="mono">001</td><td>Bigner Miranda</td><td>2026-0901-001</td><td class="mono">0901</td></tr>
+            <tr><td class="mono">002</td><td>Ana López</td><td>2026-0901-002</td><td class="mono">0901</td></tr>
+            <tr><td class="mono">003</td><td>Carlos Ruiz</td><td>2026-0802-001</td><td class="mono">0802</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong>Tabla:</strong> Representa una entidad (estudiantes, cursos, pagos).</li>
+        <li><strong>Columna (atributo):</strong> Una característica de la entidad (nombre, carnet).</li>
+        <li><strong>Fila (registro/tupla):</strong> Un ítem específico de datos.</li>
+        <li><strong>PK (Primary Key):</strong> Identificador único de cada fila. No puede repetirse.</li>
+        <li><strong>FK (Foreign Key):</strong> Referencia al PK de otra tabla. Crea relaciones entre tablas.</li>
+      </ul>
+
+      <h2 id="modelos">Modelos de bases de datos</h2>
+      <p>
+        Un <strong>modelo de base de datos</strong> define la estructura lógica con la que se organizan
+        y relacionan los datos. Cada modelo tiene ventajas según el tipo de problema a resolver:
+      </p>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Principales modelos de bases de datos</div>
+        <div class="model-cards">
+          <div class="model-card">
+            <div class="model-card-icon">📊</div>
+            <div class="model-card-name">Modelo Relacional</div>
+            <div class="model-card-desc">Datos organizados en tablas con relaciones entre ellas. El más usado en el mundo empresarial.</div>
+            <div class="model-card-ex">▸ MySQL, PostgreSQL, SQL Server, Oracle</div>
+          </div>
+          <div class="model-card">
+            <div class="model-card-icon">📄</div>
+            <div class="model-card-name">Modelo Documental</div>
+            <div class="model-card-desc">Datos guardados como documentos JSON. Flexible y escalable horizontalmente.</div>
+            <div class="model-card-ex">▸ MongoDB, CouchDB, Firebase</div>
+          </div>
+          <div class="model-card">
+            <div class="model-card-icon">🔑</div>
+            <div class="model-card-name">Modelo Clave-Valor</div>
+            <div class="model-card-desc">El más simple: cada dato tiene una clave única y un valor. Velocidad extrema.</div>
+            <div class="model-card-ex">▸ Redis, DynamoDB, Memcached</div>
+          </div>
+          <div class="model-card">
+            <div class="model-card-icon">🕸️</div>
+            <div class="model-card-name">Modelo de Grafos</div>
+            <div class="model-card-desc">Datos representados como nodos y aristas. Ideal para redes sociales y recomendaciones.</div>
+            <div class="model-card-ex">▸ Neo4j, Amazon Neptune</div>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="sql">El lenguaje SQL</h2>
+      <p>
+        <strong>SQL (Structured Query Language)</strong> es el lenguaje estándar para interactuar con
+        bases de datos relacionales. Permite crear estructuras, insertar datos, consultarlos y eliminarlos
+        con una sintaxis relativamente cercana al inglés natural.
+      </p>
+
+      <div class="code-block">
+-- Crear una tabla
+CREATE TABLE Estudiantes (
+    ID_Estudiante INT PRIMARY KEY AUTO_INCREMENT,
+    Nombre        VARCHAR(100) NOT NULL,
+    Carnet        VARCHAR(20) UNIQUE,
+    Carrera       VARCHAR(50)
+);
+
+-- Insertar un registro
+INSERT INTO Estudiantes (Nombre, Carnet, Carrera)
+VALUES ('Bigner Miranda', '2026-0901-001', 'Ingeniería en Sistemas');
+
+-- Consultar datos
+SELECT Nombre, Carnet
+FROM   Estudiantes
+WHERE  Carrera = 'Ingeniería en Sistemas'
+ORDER  BY Nombre ASC;
+
+-- Resultado:
+-- | Nombre          | Carnet          |
+-- |-----------------|-----------------|
+-- | Bigner Miranda  | 2026-0901-001   |
+      </div>
+
+      <h2 id="sgbd">Sistema Gestor de Bases de Datos (SGBD)</h2>
+      <p>
+        Un <strong>SGBD</strong> (o DBMS en inglés) es el software que actúa como intermediario entre
+        el usuario y la base de datos. No accedés directamente a los archivos del disco; el SGBD
+        gestiona el acceso, garantiza la seguridad, controla las transacciones y optimiza las consultas.
+      </p>
+      <ul>
+        <li><strong>MySQL:</strong> El más popular en aplicaciones web. Código abierto, rápido y confiable.</li>
+        <li><strong>PostgreSQL:</strong> Potente, con soporte avanzado para tipos de datos y consultas complejas.</li>
+        <li><strong>SQLite:</strong> Ligero, sin servidor. Perfecto para apps móviles y desarrollo local.</li>
+        <li><strong>MongoDB:</strong> No relacional (NoSQL). Ideal para datos no estructurados y escalabilidad masiva.</li>
+      </ul>
+
+      <div class="quote-block">
+        Los datos son el nuevo petróleo. Pero a diferencia del petróleo, los datos crecen cuando los compartís y se vuelven más valiosos cuando los organizás bien.
+        <cite>— Analogía propia basada en conceptos del curso</cite>
+      </div>
+
+      <div class="reflection-box">
+        <div class="reflection-header">
+          <span class="reflection-icon">💭</span>
+          <span class="reflection-title">Reflexión personal</span>
+        </div>
+        <p>
+          Las bases de datos me atraparon porque son el corazón de casi cualquier aplicación real.
+          No existe app sin datos: desde las listas de Spotify hasta los registros de un hospital,
+          todo depende de una base de datos bien diseñada.
+        </p>
+        <p>
+          Lo que más me impactó fue entender que el <strong>diseño</strong> importa más que la cantidad
+          de datos. Una tabla mal estructurada, sin claves primarias ni relaciones correctas, se vuelve
+          un problema imposible de mantener cuando crece. Por eso los conceptos de normalización y
+          modelado son tan importantes en esta carrera.
+        </p>
+        <p>
+          <strong>Aprender SQL fue como aprender a hablar con las máquinas en su idioma.
+          Y eso abre infinitas puertas en el mundo del desarrollo de software.</strong>
+        </p>
+      </div>
+
+      <nav class="page-nav">
+        <a href="redes.html" class="page-nav-btn">
+          <span class="page-nav-label">← Anterior</span>
+          <span class="page-nav-title">Redes & Topologías</span>
+        </a>
+        <a href="arquitectura.html" class="page-nav-btn next">
+          <span class="page-nav-label">Siguiente →</span>
+          <span class="page-nav-title">Arquitectura de Computadoras</span>
+        </a>
+      </nav>
+
+    </article>
+
+    <aside class="article-sidebar">
+      <div class="sidebar-widget">
+        <div class="sidebar-title">En este artículo</div>
+        <ul class="toc-list">
+          <li><a href="#que-es">¿Qué es una BD?</a></li>
+          <li><a href="#conceptos">Conceptos fundamentales</a></li>
+          <li><a href="#modelos">Modelos de BD</a></li>
+          <li><a href="#sql">El lenguaje SQL</a></li>
+          <li><a href="#sgbd">SGBD</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <div class="sidebar-title">Todos los artículos</div>
+        <nav class="nav-articles">
+          <a href="hardware.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-cyan)"></span>Hardware & Software</a>
+          <a href="sistemas-operativos.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-violet)"></span>Sistemas Operativos</a>
+          <a href="redes.html" class="nav-article-link"><span class="nav-article-dot" style="background:var(--accent-orange)"></span>Redes & Topologías</a>
+          <a href="bases-de-datos.html" class="nav-article-link current"><span class="nav-article-dot" style="background:var(--accent-green)"></span>Bases de Datos</a>
+          <a href="arquitectura.html" class="nav-article-link"><span class="nav-article-dot" style="background:#ff4d8d"></span>Arquitectura</a>
+        </nav>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <div class="footer-logo">sys<span style="color:var(--text-muted)">/</span>tech<span style="color:var(--text-muted)">::</span>blog</div>
+    <div class="footer-divider"></div>
+    <p class="footer-text">Bigner Emilio Miranda Bulux · Ingeniería en Sistemas · UMG 2026</p>
+  </footer>
+  <script src="../js/main.js"></script>
+</body>
+</html>

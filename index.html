@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechCore | Blog de Introducción a los Sistemas</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <audio id="click-sound" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-84.wav" preload="auto"></audio>
+
+    <div id="custom-cursor"></div>
+
+    <div class="tech-grid-overlay"></div>
+
+    <header class="glass-header">
+        <div class="container header-flex">
+            <div class="logo-area">
+                <div class="logo-box"><i data-lucide="terminal"></i></div>
+                <span>Tech<span class="accent-text">Core</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" id="nav-home" class="active" onclick="irAInicio(event)">Inicio</a>
+                <a href="#articulos-section" onclick="smoothScroll(event, 'articulos-section')">Artículos</a>
+                <button id="theme-toggle" class="icon-btn" title="Alternar Modo"><i data-lucide="moon"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <div id="main-blog-view">
+        
+        <section id="home" class="hero-full">
+            <div class="glow-sphere s1"></div>
+            <div class="glow-sphere s2"></div>
+            
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="badge-isc">
+                        <span class="pulse-dot"></span> ISC · UMG CENTRAL · 2026
+                    </div>
+                    <h1 class="hero-title">Sistemas de <span id="dynamic-word" class="word-highlight">Cómputo</span></h1>
+                    <p class="hero-desc">Un blog académico enfocado en desglosar los pilares fundamentales de la informática. Explicaciones dinámicas, directas y sin rodeos teóricos.</p>
+                    <div class="hero-btns">
+                        <button class="btn-main" onclick="document.getElementById('articulos-section').scrollIntoView({behavior: 'smooth'})">
+                            Explorar artículos <i data-lucide="arrow-right"></i>
+                        </button>
+                        <div class="sys-monitor">
+                            <span class="status-indicator"></span>
+                            <span>Uptime: <b id="uptime-clock" class="font-mono">00:00:00</b></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual-panel">
+                    <div class="neo-panel">
+                        <div class="panel-row">
+                            <div class="icon-glow-wrap purple"><i data-lucide="check-square"></i></div>
+                            <div>
+                                <h3 class="counter" data-target="5">0</h3>
+                                <p>Temas Evaluados</p>
+                            </div>
+                        </div>
+                        <div class="panel-row">
+                            <div class="icon-glow-wrap green"><i data-lucide="sliders"></i></div>
+                            <div>
+                                <h3 class="counter" data-target="100">0</h3>
+                                <p>% Interactividad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding reveal-scroll">
+            <div class="container stats-grid">
+                <div class="stat-card">
+                    <i data-lucide="database" class="stat-icon text-purple"></i>
+                    <h3 class="counter" data-target="5">0</h3>
+                    <p>Módulos Interactivos</p>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="activity" class="stat-icon text-green"></i>
+                    <h3 class="counter" data-target="15">0</h3>
+                    <p>Casos Prácticos</p>
+                </div>
+                <div class="stat-card">
+                    <i data-lucide="shield-check" class="stat-icon text-cyan"></i>
+                    <h3 class="counter" data-target="20">0</h3>
+                    <p>Puntos de Rúbrica</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="articulos-section" class="section-padding reveal-scroll">
+            <div class="container">
+                <div class="section-header">
+                    <span class="code-tag">// ARQUITECTURAS E INFRAESTRUCTURA</span>
+                    <h2 class="title-lg">Módulos de Aprendizaje</h2>
+                </div>
+
+                <div class="card-grid">
+                    
+                    <div class="glow-card card-osi" onclick="openModule(1)">
+                        <div class="card-glow-banner">
+                            <div class="glowing-icon-container">
+                                <i data-lucide="layers" class="pulse-icon"></i>
+                            </div>
+                            <div class="interactive-preview-element layers-stack">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="card-main-body">
+                            <div class="card-badge-line">01 / 05 <span class="tag-osi">MODELO OSI</span></div>
+                            <h3>El Modelo de Referencia OSI</h3>
+                            <p>Las 7 capas lógicas que estructuran la comunicación global en redes. Entiende cómo viajan los datos desde el cable hasta tu pantalla.</p>
+                            <span class="action-btn-text">ABRIR MÓDULO <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="glow-card card-ip" onclick="openModule(2)">
+                        <div class="card-glow-banner">
+                            <div class="glowing-icon-container">
+                                <i data-lucide="binary" class="matrix-icon"></i>
+                            </div>
+                            <div class="interactive-preview-element ip-octets">
+                                <span>192</span>.<span>168</span>.<span>1</span>
+                            </div>
+                        </div>
+                        <div class="card-main-body">
+                            <div class="card-badge-line">02 / 05 <span class="tag-ip">DIRECCIONAMIENTO</span></div>
+                            <h3>Direccionamiento IP y Subneteo</h3>
+                            <p>La cédula de identidad de cada dispositivo en internet. IPv4, máscaras de red y cómo se dividen los segmentos lógicos de datos.</p>
+                            <span class="action-btn-text">ABRIR MÓDULO <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="glow-card card-hw" onclick="openModule(3)">
+                        <div class="card-glow-banner">
+                            <div class="glowing-icon-container">
+                                <i data-lucide="router" class="spin-icon"></i>
+                            </div>
+                            <div class="interactive-preview-element hardware-leds">
+                                <span class="led green"></span><span class="led green delay"></span><span class="led amber"></span>
+                            </div>
+                        </div>
+                        <div class="card-main-body">
+                            <div class="card-badge-line">03 / 05 <span class="tag-hw">INFRAESTRUCTURA</span></div>
+                            <h3>Dispositivos de Conectividad</h3>
+                            <p>El funcionamiento real de Switches, Routers y Access Points. Los pilares físicos que interconectan y conmutan el tráfico del mundo.</p>
+                            <span class="action-btn-text">ABRIR MÓDULO <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="glow-card card-sys" onclick="openModule(4)">
+                        <div class="card-glow-banner">
+                            <div class="glowing-icon-container">
+                                <i data-lucide="cpu" class="breathe-icon"></i>
+                            </div>
+                            <div class="interactive-preview-element bus-lines">
+                                <div class="line-trace"></div>
+                            </div>
+                        </div>
+                        <div class="card-main-body">
+                            <div class="card-badge-line">04 / 05 <span class="tag-sys">COMPUTACIÓN</span></div>
+                            <h3>Sincronización Hardware y Software</h3>
+                            <p>La arquitectura Von Neumann en acción. Cómo el procesador lee el código binario y lo transforma en la interfaz visual que usas diario.</p>
+                            <span class="action-btn-text">ABRIR MÓDULO <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="glow-card card-eth" onclick="openModule(5)">
+                        <div class="card-glow-banner">
+                            <div class="glowing-icon-container">
+                                <i data-lucide="cable" class="float-icon"></i>
+                            </div>
+                            <div class="interactive-preview-element speed-waves">
+                                <span></span><span></span>
+                            </div>
+                        </div>
+                        <div class="card-main-body">
+                            <div class="card-badge-line">05 / 05 <span class="tag-eth">ESTÁNDARES</span></div>
+                            <h3>Redes Ethernet y Medios Guiados</h3>
+                            <p>Estándares IEEE 802.3, cables de par trenzado UTP y la velocidad de la fibra óptica. El medio físico que soporta el tráfico de datos de alta velocidad.</p>
+                            <span class="action-btn-text">ABRIR MÓDULO <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="module-viewer" class="module-overlay hidden">
+        <div class="container" id="module-content-target"></div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>TechCore <span class="accent-text">Sistemas</span></h4>
+                <p>Universidad Mariano Gálvez de Guatemala</p>
+                <p>Facultad de Ingeniería en Sistemas · Ingeniería del Cómputo</p>
+            </div>
+            <div class="text-right">
+                <p>Autor: <b>Bigner Emilio Miranda Bulux</b></p>
+                <p>0901 - 26 - 1241</p>
+                <p>Proyecto Final - 20 Puntos Completo</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
